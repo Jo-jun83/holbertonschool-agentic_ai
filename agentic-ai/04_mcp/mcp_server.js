@@ -30,6 +30,25 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
         }
       }
       // TODO (Tâche 3) : Ajouter la définition de 'update_customer_status' ici
+      ,
+      {
+        name: "update_customer_status",
+        description: "Met à jour le statut d'un client via son email.",
+        inputSchema: {
+          type: "object",
+          properties: {
+            email: {
+              type: "string",
+              description: "L'email du client"
+            },
+            new_status: {
+              type: "string",
+              description: "Le nouveau statut du client"
+            }
+          },
+          required: ["email", "new_status"]
+        }
+      }
     ]
   };
 });
@@ -53,7 +72,46 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
   }
 
   // TODO (Tâche 3) : Ajouter la logique d'exécution pour 'update_customer_status' ici
+    if (request.params.name === "update_customer_status") {
+      const { email, new_status } = request.params.arguments ?? {};
 
+      if (typeof email !== "string" || typeof new_status !== "string") {
+        return {
+          content: [
+            {
+              type: "text",
+              text: "Erreur : email et new_status doivent être des chaînes de caractères."
+            }
+          ],
+          isError: true
+        };
+      }
+
+      const customer = DATABASE[email];
+
+      if (!customer) {
+        return {
+          content: [
+            {
+              type: "text",
+              text: `Erreur : Aucun client trouvé pour l'email ${email}`
+            }
+          ],
+          isError: true
+        };
+      }
+
+      customer.status = new_status;
+
+      return {
+        content: [
+          {
+            type: "text",
+            text: `Succès : le statut du client ${email} a été mis à jour en ${new_status}.`
+          }
+        ]
+      };
+    }
   throw new Error("Outil inconnu");
 });
 
