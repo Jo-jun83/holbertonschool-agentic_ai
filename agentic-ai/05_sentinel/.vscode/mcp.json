@@ -1,0 +1,12 @@
+
+{
+  "servers": {
+    "sentinel-github-ops": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "C:/Doc_Local/Spé Agentic IA/holbertonschool-agentic_ai/agentic-ai/05_sentinel/mcp_server.js"
+      ]
+    }
+  }
+}

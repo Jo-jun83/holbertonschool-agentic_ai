@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10141c">
+    <title>Sentinel — Issues VS Code</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Sentinel, accueil">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span>Sentinel</span>
+        </a>
+        <span class="live-indicator"><span></span> Données GitHub en direct</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">SUIVI DES ISSUES</p>
+          <h1 id="page-title">Microsoft VS Code</h1>
+          <p class="repository">microsoft / <strong>vscode</strong></p>
+        </div>
+        <button id="refresh-button" class="refresh-button" type="button">
+          Actualiser
+        </button>
+      </section>
+
+      <section class="summary" aria-label="Résumé des issues récupérées">
+        <article class="summary-card">
+          <span class="summary-label">Issues récupérées</span>
+          <strong id="total-count" class="summary-value">—</strong>
+          <span class="summary-note">5 dernières issues, hors pull requests</span>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label">Ouvertes</span>
+          <strong id="open-count" class="summary-value">—</strong>
+          <span class="summary-note">Parmi les résultats affichés</span>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label">Fermées</span>
+          <strong id="closed-count" class="summary-value">—</strong>
+          <span class="summary-note">Parmi les résultats affichés</span>
+        </article>
+      </section>
+
+      <section class="issues-panel" aria-labelledby="issues-heading">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">ACTIVITÉ RÉCENTE</p>
+            <h2 id="issues-heading">Dernières issues</h2>
+          </div>
+          <span id="updated-at" class="updated-at"></span>
+        </div>
+        <p id="feedback" class="feedback" role="status" aria-live="polite">
+          Chargement des issues depuis GitHub…
+        </p>
+        <div id="issues-list" class="issues-list" hidden></div>
+      </section>
+
+      <footer>
+        <span>Source : API REST GitHub</span>
+        <span>Les pull requests sont exclues</span>
+      </footer>
+    </main>
+  </body>
+</html>

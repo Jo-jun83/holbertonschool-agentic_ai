@@ -1,0 +1,395 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #10141c;
+  color: #e8edf5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --muted: #8e9aab;
+  --border: #252d39;
+  --panel: #171d27;
+  --accent: #70a5ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 85% 0%, rgb(47 89 153 / 14%), transparent 34rem),
+    #10141c;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+.shell {
+  width: min(1060px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.topbar {
+  display: flex;
+  min-height: 76px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #f2f5fa;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid #42689e;
+  border-radius: 9px;
+  background: #1d3352;
+  color: #9dc2ff;
+  font-size: 14px;
+}
+
+.live-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #aab5c4;
+  font-size: 12px;
+}
+
+.live-indicator span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #54d49b;
+  box-shadow: 0 0 12px rgb(84 212 155 / 55%);
+}
+
+.intro {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 48px 0 30px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: #83adf2;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.16em;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 8px;
+  color: #f4f6fb;
+  font-size: clamp(26px, 4vw, 36px);
+  letter-spacing: -0.035em;
+}
+
+.repository {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.repository strong {
+  color: #cbd5e3;
+  font-weight: 600;
+}
+
+.refresh-button {
+  min-height: 39px;
+  padding: 0 15px;
+  border: 1px solid #354153;
+  border-radius: 8px;
+  background: #1a2230;
+  color: #dce5f2;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.refresh-button:hover:not(:disabled) {
+  border-color: #547ab0;
+  background: #202c3d;
+}
+
+.refresh-button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #8ab6ff;
+  outline-offset: 3px;
+}
+
+.refresh-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.summary-card,
+.issues-panel {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.summary-card {
+  min-height: 135px;
+  padding: 19px 20px;
+}
+
+.summary-label,
+.summary-note {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.summary-value {
+  display: block;
+  margin: 10px 0 7px;
+  color: #f2f5fa;
+  font-size: 28px;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+
+.summary-note {
+  font-size: 11px;
+}
+
+.issues-panel {
+  margin-top: 20px;
+  padding: 23px 24px 8px;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 17px;
+  border-bottom: 1px solid var(--border);
+}
+
+.panel-heading .eyebrow {
+  margin-bottom: 7px;
+}
+
+h2 {
+  margin-bottom: 0;
+  color: #f0f3f8;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+
+.updated-at {
+  color: var(--muted);
+  font-size: 11px;
+  text-align: right;
+}
+
+.feedback {
+  padding: 28px 0;
+  color: #aeb8c6;
+  font-size: 13px;
+}
+
+.feedback[data-type="error"] {
+  color: #ff9a9a;
+}
+
+.feedback[data-type="empty"] {
+  color: #c2cbd8;
+}
+
+.issues-list {
+  display: grid;
+}
+
+.issue {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  min-height: 86px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.issue:last-child {
+  border-bottom: 0;
+}
+
+.issue-title {
+  display: inline-block;
+  color: #e1e9f5;
+  font-size: 13px;
+  font-weight: 560;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.issue-title:hover {
+  color: #9fc2ff;
+}
+
+.issue-number {
+  margin-right: 7px;
+  color: #8da0ba;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.issue-date {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.state {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.state::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.state-open {
+  border-color: #285d48;
+  background: #173327;
+  color: #75d6a5;
+}
+
+.state-closed {
+  border-color: #4a3e68;
+  background: #29223a;
+  color: #c4a8f4;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 2px 30px;
+  color: #778395;
+  font-size: 10px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  .shell {
+    width: min(100% - 32px, 520px);
+  }
+
+  .topbar {
+    min-height: 64px;
+  }
+
+  .intro {
+    align-items: start;
+    padding: 35px 0 24px;
+  }
+
+  .refresh-button {
+    margin-top: 22px;
+  }
+
+  .summary {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .summary-card {
+    display: grid;
+    min-height: auto;
+    grid-template-columns: 1fr auto;
+    gap: 4px 12px;
+    padding: 14px 16px;
+  }
+
+  .summary-label {
+    align-self: end;
+  }
+
+  .summary-value {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    margin: 0;
+  }
+
+  .summary-note {
+    grid-column: 1;
+  }
+
+  .issues-panel {
+    padding: 19px 16px 4px;
+  }
+
+  .issue {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .state {
+    justify-self: start;
+  }
+
+  footer {
+    flex-direction: column;
+    gap: 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
