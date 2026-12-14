@@ -1,0 +1,9 @@
+services:
+  task-monitor:
+    build:
+      context: .
+    volumes:
+      - ./tasks.json:/app/tasks.json:ro
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 5s
