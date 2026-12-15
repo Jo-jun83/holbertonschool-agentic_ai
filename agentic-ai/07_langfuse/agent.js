@@ -22,7 +22,7 @@ const ai = new GoogleGenAI({
     apiKey: process.env.GEMINI_API_KEY,
     httpOptions: { timeout: 30000 }
 });
-const geminiModel = process.env.GEMINI_MODEL ?? "gemini-3.6-flash";
+const geminiModel = process.env.GEMINI_MODEL ?? "gemini-3.5-flash-lite";
 
 async function generateContentWithRetry(request, maxAttempts = 3) {
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
